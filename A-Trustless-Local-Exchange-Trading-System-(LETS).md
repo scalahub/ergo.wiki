@@ -15,9 +15,9 @@ One or more users can spend this box and create their individual LETS boxes as o
 
 	val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
 	def isLets(b:Box) = {
-	    b.tokens(0)._1 == SELF.tokens(0)._1 && b.tokens(0)._2 == 1 && 
-		blake2b256(b.propBytes) == memberBoxBytesHash &&
-		SELF.R4[Long].get == 0 // start box with zero LETS balance 
+	   b.tokens(0)._1 == SELF.tokens(0)._1 && b.tokens(0)._2 == 1 && 
+	   blake2b256(b.propBytes) == memberBoxBytesHash &&
+	   SELF.R4[Long].get == 0 // start box with zero LETS balance 
 	}
 	val numLetsBoxes = OUTPUTS.filter({(b:Box) => isLets(b)}).size
 	val validTokenBox = {
@@ -38,7 +38,7 @@ The value `memberBoxBytesHash` is obtained as a hash of the below script:
 	val letsInputs = INPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
 	val letsOutputs = OUTPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
 
-        // receiver box will contain same amount of ergs. 
+	// receiver box will contain same amount of ergs. 
 	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value 
 	totalInBalance =  letsInputs.map({(b:Box) => b.R4[Long].get}).sum
 	totalOutBalance =  letsOutputs.map({(b:Box) => b.R4[Long].get}).sum
@@ -46,13 +46,13 @@ The value `memberBoxBytesHash` is obtained as a hash of the below script:
 	// negative LETS balance must be backed by ergs
 	val correctErgs = outBalance > 0 || OUTPUTS(index).value == outBalance * rate 
 
-        SELF.tokens(0)._1 == letsTokenID &&
+	SELF.tokens(0)._1 == letsTokenID &&
 	OUTPUTS(index).tokens(0)._1 == letsTokenID && 
 	validRate && totalInBalance == totalOutBalance &&  
 	letsInputs.size == 2 && letsOutputs.size == 2 &&
 	OUTPUTS(index).propBytes == SELF.propBytes && 
 	OUTPUTS(index).R5[SigmaProp].get == pubKey &&
-        (receiver || (pubKey && correctErgs))
+	(receiver || (pubKey && correctErgs))
 
 The transaction spending a box with the above script requires:
 - The LETS balance of inputs and outputs be preserved
