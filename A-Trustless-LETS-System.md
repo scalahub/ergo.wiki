@@ -6,5 +6,5 @@ A LETS system involves several parties that agree to use some form of "local cur
 
 Each user in LETS has an _account_, which contains the Greckle balance of that user. On joining, each user has a balance of zero. The balance is stored in a (possibly decentralized) ledger. An interesting feature of LETS is that a user with zero balance can also "withdraw" money, but only for paying another LETS user. 
 
-As an example, Alice with zero balance wishes to purchase one liter of milk for 2 Greckles from Bob who is also a member of LETS with zero balance. She withdraws 2 Greckles from her account, making her balance -2 and Bob's +2. 
+As an example, Alice with zero balance wishes to purchase one liter of milk for 2 Greckles from Bob who is also a member of LETS with zero balance. She transfers 2 Greckles from her account to Bob's, making her balance -2 and Bob's +2. 
 
