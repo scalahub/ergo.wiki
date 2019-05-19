@@ -11,6 +11,7 @@ Since we desire a trustless LETS, we cannot depend on any trusted group of peopl
 We will assume a _rate oracle_ identified by some global id and a singleton box containing exactly one token with this id. This box also contains the rate of Ergs to Euros at any given period of time. The rate is updated by spending this box and creating another singleton box with the new rate.
 
 At any instance, our LETS is defined by a global {em LETS token box} that contains some LETS tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc, the starting number of token. 
+One or more users can spend this box and create their individual LETS boxes as outputs of the transaction. 
 
 	val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
 	def isLets(b:Box) = {
@@ -37,7 +38,8 @@ The value `memberBoxBytesHash` is obtained as a hash of the below script:
 	val letsInputs = INPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
 	val letsOutputs = OUTPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
 
-	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value // same ergs
+        // receiver box will contain same amount of ergs. 
+	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value 
 	totalInBalance =  letsInputs.map({(b:Box) => b.R4[Long].get}).sum
 	totalOutBalance =  letsOutputs.map({(b:Box) => b.R4[Long].get}).sum
 
@@ -50,3 +52,12 @@ The value `memberBoxBytesHash` is obtained as a hash of the below script:
 	OUTPUTS(index). R5[SigmaProp].get == pubKey &&
 	SELF.tokens(0)._1 == letsTokenID && OUTPUTS(index).tokens(0)._1 == letsTokenID && 
 	(receiver || (pubKey && correctErgs))
+
+The transaction spending a box with the above script requires:
+- The LETS balance of inputs and outputs be preserved
+- There are two LETS inputs and two LETS outputs
+- The public keys stored in the inputs are preserved in the outputs.
+
+We say that some public key is the receiver if the LETS balance of its output is higher than that of its input. 
+
+The last condition requires that either the input (and output) box belongs to the receiver (so that the number of Ergs are preserved), or the output is backed by the required number of Ergs if its LETS balance is negative.
