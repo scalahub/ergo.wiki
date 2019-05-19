@@ -26,6 +26,7 @@ val validTokenBox = {
 }
 
 The value `memberBoxBytesHash` is obtained as a hash of the below script:
+
 ```scala
 val rate = DATAINPUTS(0).R4[Int]
 val validRate = DATAINPUTS(0).tokens(0)._1 == rateTokenID
