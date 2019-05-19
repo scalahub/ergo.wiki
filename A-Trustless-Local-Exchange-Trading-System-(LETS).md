@@ -23,7 +23,7 @@ val numLetsBoxes = OUTPUTS.filter({(b:Box) => isLets(b)}).size
 val validTokenBox = {
    tokenBox.tokens(0)._1 == SELF.tokens(0)._1 && 
    tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes
-}
+}```
 
 The value `memberBoxBytesHash` is obtained as a hash of the below script:
 
@@ -51,5 +51,5 @@ letsInputs.size == 2 && letsOutputs.size == 2 &&
 OUTPUTS(index).propBytes == SELF.propBytes && 
 OUTPUTS(index). R5[SigmaProp].get == pubKey &&
 SELF.tokens(0)._1 == letsTokenID && OUTPUTS(index).tokens(0)._1 == letsTokenID && 
-(receiver || (pubKey && correctErgs))
+(receiver || (pubKey && correctErgs))```
 
