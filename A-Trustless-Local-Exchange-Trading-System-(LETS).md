@@ -10,7 +10,7 @@ Since we desire a trustless LETS, we cannot depend on any trusted group of peopl
  
 We will assume a _rate oracle_ identified by some global id and a singleton box containing exactly one token with this id. This box also contains the rate of Ergs to Euros at any given period of time. The rate is updated by spending this box and creating another singleton box with the new rate.
 
-At any instance, our LETS is defined by a global {em LETS token box} that contains some LETS tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc, the starting number of token. 
+At any instance, our LETS is defined by a global _LETS token box_ that contains some LETS membership tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc, the starting number of token. 
 One or more users can spend this box and create their individual LETS boxes as outputs of the transaction. 
 
 	val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
@@ -46,12 +46,13 @@ The value `memberBoxBytesHash` is obtained as a hash of the below script:
 	// negative LETS balance must be backed by ergs
 	val correctErgs = outBalance > 0 || OUTPUTS(index).value == outBalance * rate 
 
+        SELF.tokens(0)._1 == letsTokenID &&
+	OUTPUTS(index).tokens(0)._1 == letsTokenID && 
 	validRate && totalInBalance == totalOutBalance &&  
 	letsInputs.size == 2 && letsOutputs.size == 2 &&
 	OUTPUTS(index).propBytes == SELF.propBytes && 
-	OUTPUTS(index). R5[SigmaProp].get == pubKey &&
-	SELF.tokens(0)._1 == letsTokenID && OUTPUTS(index).tokens(0)._1 == letsTokenID && 
-	(receiver || (pubKey && correctErgs))
+	OUTPUTS(index).R5[SigmaProp].get == pubKey &&
+        (receiver || (pubKey && correctErgs))
 
 The transaction spending a box with the above script requires:
 - The LETS balance of inputs and outputs be preserved
