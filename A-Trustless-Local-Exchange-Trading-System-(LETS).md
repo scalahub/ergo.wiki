@@ -10,12 +10,15 @@ Since we desire a trustless LETS, we cannot depend on any trusted group of peopl
  
 We will assume a _rate oracle_ identified by some global id and a singleton box containing exactly one token with this id. This box also contains the rate of Ergs to Euros at any given period of time. The rate is updated by spending this box and creating another singleton box with the new rate.
 
-At any instance, our LETS is defined by a global _LETS token box_ that contains some LETS membership tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc, the starting number of token. 
-One or more users can spend this box and create their individual LETS boxes as outputs of the transaction. 
+At any instance, our LETS is defined by a global _LETS token box_ that contains some LETS membership tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc. 
+One or more users can spend this box and create their individual LETS boxes as outputs of the transaction. The box is initially started with, say, 10000 LETS membership tokens. 
 
-	val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
+A LETS box represents a LETS member and must be used for a LETS transaction. A LETS transaction is between two LETS members, one being the sender and the other the receiver, such that the sender transfers some positive amount of the LETS currency (local Euros) to the receiver. Such a transaction consumes the member's boxes and recreates them as output with the updated balance.   
+
+        val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
 	def isLets(b:Box) = {
-	   b.tokens(0)._1 == SELF.tokens(0)._1 && b.tokens(0)._2 == 1 && 
+	   // A LETS box must have 1 membership token in tokens(0)
+	   b.tokens(0)._1 == LETS_Membership_tokenID && b.tokens(0)._2 == 1 && 
 	   blake2b256(b.propBytes) == memberBoxBytesHash &&
 	   SELF.R4[Long].get == 0 // start box with zero LETS balance 
 	}
@@ -25,7 +28,7 @@ One or more users can spend this box and create their individual LETS boxes as o
 	   tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes
 	}
 
-The value `memberBoxBytesHash` is obtained as a hash of the below script:
+A LETS member's box is given by the script below, whose hash `memberBoxBytesHash` is used above.
 
 	val rate = DATAINPUTS(0).R4[Int]
 	val validRate = DATAINPUTS(0).tokens(0)._1 == rateTokenID
