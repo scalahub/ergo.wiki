@@ -15,7 +15,7 @@ One or more users can spend this box and create their individual LETS boxes as o
 
 A LETS box represents a LETS member and must be used for a LETS transaction. A LETS transaction is between two LETS members, one being the sender and the other the receiver, such that the sender transfers some positive amount of the LETS currency (local Euros) to the receiver. Such a transaction consumes the member's boxes and recreates them as output with the updated balance.   
 
-        val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
+	val tokenBox = OUTPUT(0) // first output should contain remaining LETS tokens
 	def isLets(b:Box) = {
 	   // A LETS box must have 1 membership token in tokens(0)
 	   b.tokens(0)._1 == LETS_Membership_tokenID && b.tokens(0)._2 == 1 && 
