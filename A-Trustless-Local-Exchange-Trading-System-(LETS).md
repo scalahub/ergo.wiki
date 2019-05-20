@@ -49,8 +49,8 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 	// negative LETS balance must be backed by ergs
 	val correctErgs = outBalance > 0 || OUTPUTS(index).value == outBalance * rate 
 
-	SELF.tokens(0)._1 == letsTokenID &&
-	OUTPUTS(index).tokens(0)._1 == letsTokenID && 
+	SELF.tokens(0)._1 == LETS_Membership_tokenID &&
+	OUTPUTS(index).tokens(0)._1 == LETS_Membership_tokenID && 
 	validRate && totalInBalance == totalOutBalance &&  
 	letsInputs.size == 2 && letsOutputs.size == 2 &&
 	OUTPUTS(index).propBytes == SELF.propBytes && 
