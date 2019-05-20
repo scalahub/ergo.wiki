@@ -38,8 +38,8 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 	val pubKey = SELF.R5[SigmaProp].get
 	val index = getVar[Int](0).get
 	val outBalance = OUTPUTS(index).R4[Long].get
-	val letsInputs = INPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
-	val letsOutputs = OUTPUTS.filter({b:Box} => b.propBytes == SELF.propBytes)
+	val letsInputs = INPUTS.filter({(b:Box) => b.propBytes == SELF.propBytes})
+	val letsOutputs = OUTPUTS.filter({(b:Box) => b.propBytes == SELF.propBytes})
 
 	// receiver box will contain same amount of ergs. 
 	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value 
