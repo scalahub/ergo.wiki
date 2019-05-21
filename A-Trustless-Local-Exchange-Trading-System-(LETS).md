@@ -30,7 +30,7 @@ To prevent spam and DDoS attacks, we require at least some minimum number of erg
 	tokenBox.tokens(0)._1 == SELF.tokens(0)._1 &&
 	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes
 
-A LETS member's box is given by the script below, whose hash `memberBoxBytesHash` is used above.
+A LETS member's box is given by the script below, whose hash `memberBoxScriptHash` is used above.
 
 	val validRateOracle = CONTEXT.dataInputs(0).tokens(0)._1 == rateTokenID
 	val rate = CONTEXT.dataInputs(0).R4[Int].get
