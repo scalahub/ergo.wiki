@@ -53,14 +53,9 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 	// for receiver, we don't touch the erg balance, since a receiver is not actively involved
 	// in the transaction
 
-	val correctErgs = (
-	    outBalance > 0 && (
-	      OUTPUTS(index).value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
-	    )
-	  ) || (
-	    OUTPUTS(index).value >= SELF.value &&
-	    OUTPUTS(index).value >= -outBalance * rate
-	  )
+	val correctErgs = OUTPUTS(index).value >= -outBalance.abs * rate && (
+	  OUTPUTS(index).value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
+	)
 
 	inBalance != outBalance && // some transaction should occur
 	SELF.tokens(0)._1 == letsTokenID &&
