@@ -40,8 +40,12 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 
 	val index = getVar[Int](0).get
 	val outBalance = OUTPUTS(index).R4[Long].get
-	val letsInputs = INPUTS.filter({(b:Box) => b.propositionBytes == SELF.propositionBytes})
-	val letsOutputs = OUTPUTS.filter({(b:Box) => b.propositionBytes == SELF.propositionBytes})
+	val letsInputs = INPUTS.filter({(b:Box) => 
+	  b.propositionBytes == SELF.propositionBytes
+	})
+	val letsOutputs = OUTPUTS.filter({(b:Box) => 
+	  b.propositionBytes == SELF.propositionBytes
+	})
 
 	// receiver box will contain same amount of ergs.
 	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value
@@ -52,13 +56,13 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 	  b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r
 	})
 
-	// sender box can contain less amount of ergs (sender may withdraw ergs provided that any
-	// negative LETS balance of sender is backed by sufficient ergs
-	// for receiver, we don't touch the erg balance, since a receiver is not actively involved
-	// in the transaction
+	// Sender box can contain less amount of ergs (sender may withdraw ergs 
+	// provided that its negative LETS balance is backed by sufficient ergs
+	// We don't touch the erg balance of the receiver
 
 	val correctErgs = OUTPUTS(index).value >= -outBalance * rate && (
-	  OUTPUTS(index).value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
+	  OUTPUTS(index).value >= SELF.value || 
+	  SELF.R6[Long].get + minWithdrawTime > HEIGHT
 	)
 
 	inBalance != outBalance && // some transaction should occur
