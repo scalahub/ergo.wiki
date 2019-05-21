@@ -45,15 +45,19 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 
 	// receiver box will contain same amount of ergs.
 	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value
-	val totalInBalance = letsInputs.map({(b:Box) => b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r})
-	val totalOutBalance = letsOutputs.map({(b:Box) => b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r})
+	val totalInBalance = letsInputs.map({(b:Box) => 
+	  b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r
+	})
+	val totalOutBalance = letsOutputs.map({(b:Box) => 
+	  b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r
+	})
 
 	// sender box can contain less amount of ergs (sender may withdraw ergs provided that any
 	// negative LETS balance of sender is backed by sufficient ergs
 	// for receiver, we don't touch the erg balance, since a receiver is not actively involved
 	// in the transaction
 
-	val correctErgs = OUTPUTS(index).value >= -outBalance.abs * rate && (
+	val correctErgs = OUTPUTS(index).value >= -outBalance * rate && (
 	  OUTPUTS(index).value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
 	)
 
