@@ -32,7 +32,7 @@ To prevent spam and DDoS attacks, we require at least some minimum number of erg
 
 A LETS member's box is given by the script below, whose hash `memberBoxBytesHash` is used above.
 
-	val validRate = CONTEXT.dataInputs(0).tokens(0)._1 == rateTokenID
+	val validRateOracle = CONTEXT.dataInputs(0).tokens(0)._1 == rateTokenID
 	val rate = CONTEXT.dataInputs(0).R4[Int].get
 	val inBalance = SELF.R4[Long].get
 	val pubKey = SELF.R5[SigmaProp].get
@@ -40,21 +40,16 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 
 	val index = getVar[Int](0).get
 	val outBalance = OUTPUTS(index).R4[Long].get
-	val letsInputs = INPUTS.filter({(b:Box) => 
-	  b.propositionBytes == SELF.propositionBytes
-	})
-	val letsOutputs = OUTPUTS.filter({(b:Box) => 
-	  b.propositionBytes == SELF.propositionBytes
-	})
+	val isMemberBox = {(b:Box) => b.propositionBytes == SELF.propositionBytes}
+	val letsInputs = INPUTS.filter(isMemberBox)
+	val letsOutputs = OUTPUTS.filter(isMemberBox)
 
 	// receiver box will contain same amount of ergs.
 	val receiver = outBalance > inBalance && OUTPUTS(index).value == SELF.value
-	val totalInBalance = letsInputs.map({(b:Box) => 
-	  b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r
-	})
-	val totalOutBalance = letsOutputs.map({(b:Box) => 
-	  b.R4[Long].get}).fold(0L, {(l:Long, r:Long) => l + r
-	})
+	val letsBalance = {(b:Box) => b.R4[Long].get}
+
+	val letsIn = letsInputs.map(letsBalance).fold(0L, {(l:Long, r:Long) => l + r})
+	val letsOut = letsOutputs.map(letsBalance).fold(0L, {(l:Long, r:Long) => l + r})
 
 	// Sender box can contain less amount of ergs (sender may withdraw ergs 
 	// provided that its negative LETS balance is backed by sufficient ergs
@@ -68,7 +63,8 @@ A LETS member's box is given by the script below, whose hash `memberBoxBytesHash
 	inBalance != outBalance && // some transaction should occur
 	SELF.tokens(0)._1 == letsTokenID &&
 	OUTPUTS(index).tokens(0)._1 == letsTokenID &&
-	validRate && totalInBalance == totalOutBalance &&
+	validRateOracle && // rate oracle is valid
+	letsIn == letsOut && // total LETS balance is preserved
 	letsInputs.size == 2 && letsOutputs.size == 2 &&
 	OUTPUTS(index).propositionBytes == SELF.propositionBytes &&
 	OUTPUTS(index).R5[SigmaProp].get == pubKey &&
