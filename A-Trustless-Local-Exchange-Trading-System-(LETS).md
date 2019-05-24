@@ -1,4 +1,6 @@
-LETS is aimed at developing a local economy and is usually used by people of a locality in the vicinity of each other. A committee managed LETS is described at [this link](https://github.com/ergoplatform/ergo/wiki/A-Local-Exchange-Trading-System-On-Top-Of-Ergo). We call such a system a _managed_ or _permissioned_, since it depends on a trusted committee. Here we describe a **trustless** LETS system, i.e., one where there is no management committee. 
+A Local Exchange Trading System (LETS) is aimed at developing local economy and is usually used by people of a locality in the vicinity of each other. A committee managed LETS is described at [this link](https://github.com/ergoplatform/ergo/wiki/A-Local-Exchange-Trading-System-On-Top-Of-Ergo). We call such a system a _managed_ or _permissioned_, since it depends on a trusted committee. Here we describe a **trustless** LETS system, i.e., one where there is no management committee. 
+
+## Overview
 
 LETS involves several parties that agree to use some form of "local currency", usually pegged to the country's main currency at a 1:1 rate. Assume that our LETS is based in a European country where the currency is Euros, and the exchange is done in "local Euros", which are considered to be equivalent to national Euros.
 
@@ -6,8 +8,9 @@ Each user in LETS has an _account_, which contains the LETS balance of that user
 
 As an example, Alice with zero balance wishes to purchase one liter of milk for 2 Euros from Bob who is also a member of LETS with zero balance. She transfers 2 Euros from her account to Bob's, making her balance -2 and Bob's +2. Bob can then transfer some or all of his balance to another LETS user in exchange for goods or services. 
 
+## Trustless LETS
+
 Since we desire a trustless LETS, we cannot depend on any trusted group of people to admit users. 
- 
 We will assume a _rate oracle_ identified by some global id and a singleton box containing exactly one token with this id. This box also contains the rate of Ergs to Euros at any given period of time. The rate is updated by spending this box and creating another singleton box with the new rate.
 
 At any instance, our LETS is defined by a global _LETS token box_ that contains some LETS membership tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the rate oracle ID, etc. 
@@ -15,6 +18,7 @@ One or more users can spend this box and create their individual LETS boxes as o
 
 A LETS box represents a LETS member and must be used for a LETS transaction. A LETS transaction is between two LETS members, one being the sender and the other the receiver, such that the sender transfers some positive amount of the LETS currency (local Euros) to the receiver. Such a transaction consumes the member's boxes and recreates them as output with the updated balance.   
 
+### The Basic Variant
 To prevent spam and DDoS attacks, we require at least some minimum number of ergs (`minErgsToJoin`) to be locked in the newly created member's box. The ergs will be locked until at least `minWithdrawTime` number of blocks have been mined. A box is allowed to have a negative LETS balance upto the amount that can be covered by the locked ergs (using the rate at the time of trade). 
 
 	val tokenBox = OUTPUTS(0) // first output should contain remaining LETS tokens
@@ -80,3 +84,46 @@ The transaction spending a box with the above script requires:
 We say that some public key is the receiver if the LETS balance of its output is higher than that of its input. 
 
 The last condition requires that either the input (and output) box belongs to the receiver (so that the number of Ergs are preserved), or the output is backed by the required number of Ergs if its LETS balance is negative. Furthermore, it requires that the sender's ergs balance cannot be reduced until `minWithdrawTime` number of blocks have been mined after the ergs were locked.
+
+Compared to the managed LETS, the above system has the following differences:
+* **No membership record**: Unlike the managed LETS, We don't store any membership information here. 
+* **Multiple-boxes**: A person can create multiple membership boxes, which is permitted. We only require each box to have a minimum number of ergs locked in it. 
+
+## Variations
+
+The above is the basic variant, which we call **LETS-1**. It has the following features.
+
+Let us summarize the main features of the above LETS:
+* **Zero Sum**: The sum of the LETS balances of all member boxes is zero.
+* **Time-locked ergs**: Ergs are needed to create a box and are locked until a certain time.
+* **Collateral**: Ergs are used as collateral to cover negative LETS balance.
+
+We can tweak the above basic LETS as follows.
+
+### LETS-2: Zero Sum, No collateral
+
+It has the following features
+* **Zero Sum**: The sum of the LETS balances of all member boxes is zero.
+* **Joining fees**: Ergs are needed to join the system and are never returned.
+* **No-collateral**: Negative balance does not need collateral but is capped to a certain maximum.
+
+The difference from LETS-1 is that a member must spend a certain minimum number of ergs as a joining fee, paid to some predefined committee address at the time of box creation. The balance of a newly created box is again zero as in LETS-1.
+
+### LETS-3: Positive Sum, Time-locked Ergs
+
+The above two variations require the total LETS balance to be always zero. This variant requires all members to have a positive (or zero) LETS balance.
+The difference from LETS-1 and LETS-2 is that: 
+
+* **Positive Sum**: The sum of the LETS balances of all member boxes is positive.
+* **Non-negative member balance**: The LETS balance of every member must be non-negative. 
+* **Time-locked ergs**: When joining, a member must put in at least a certain number of ergs. The LETS balance of the box is accordingly set to a positive value based on the value of ergs at that time. The ergs are locked for a certain minimum amount of time and can be withdrawn thereafter in exchange for the LETS balance at the current rate. 
+
+### LETS-4: Positive Sum, Joining Fee
+
+This is similar to LETS-3 but with a small variation discussed below:
+* **Positive Sum**: The sum of the LETS balances of all member boxes is positive.
+* **Non-negative member balance**: The LETS balance of every member must be non-negative. 
+* **Joining fee**: When joining, a member pays at least a certain number of ergs as joining fee. The newly created membership box has a positive LETS balance as per the value of ergs at that time. The ergs are sent to a committee address as in LETS-2.  
+ 
+
+
