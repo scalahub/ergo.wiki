@@ -102,7 +102,7 @@ We can tweak the above basic LETS as follows.
 
 It has the following features
 * **Zero Sum**: The sum of the LETS balances of all member boxes is zero.
-* **Joining fees**: Ergs are needed to join the system and are never returned.
+* **Non-refundable ergs**: Ergs are needed to join the system and are never returned.
 * **No-collateral**: Negative balance does not need collateral but is capped to a certain maximum.
 
 The difference from LETS-1 is that a member must spend a certain minimum number of ergs as a joining fee, paid to some predefined committee address at the time of box creation. The balance of a newly created box is again zero as in LETS-1.
@@ -121,7 +121,7 @@ The difference from LETS-1 and LETS-2 is that:
 This is similar to LETS-3 but with a small variation discussed below:
 * **Positive Sum**: The sum of the LETS balances of all member boxes is positive.
 * **Non-negative member balance**: The LETS balance of every member must be non-negative. 
-* **Joining fee**: When joining, a member pays at least a certain number of ergs as joining fee. The newly created membership box has a positive LETS balance as per the value of ergs at that time. The ergs are sent to a committee address as in LETS-2.  
+* **Non-refundable ergs**: When joining, a member pays at least a certain number of ergs as joining fee. The newly created membership box has a positive LETS balance as per the value of ergs at that time. The ergs are sent to a committee address as in LETS-2.  
  
 
 
