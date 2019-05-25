@@ -34,7 +34,7 @@ To prevent spam and DDoS attacks, we require at least some minimum number of erg
 	tokenBox.tokens(0)._1 == SELF.tokens(0)._1 &&
 	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes
 
-A LETS member's box is given by the script below, whose hash `memberBoxScriptHash` is used above.
+A LETS member's box is protected by the script below, whose hash `memberBoxScriptHash` is used above.
 
 	val validRateOracle = CONTEXT.dataInputs(0).tokens(0)._1 == rateTokenID
 	val rate = CONTEXT.dataInputs(0).R4[Int].get
@@ -94,9 +94,9 @@ Compared to the managed LETS, the above system has the following differences:
 The above is the basic variant, which we call **LETS-1**. It has the following features:
 * **Zero Sum**: The sum of the LETS balances of all member boxes is zero.
 * **Time-locked ergs**: Ergs are needed to create a box and are locked until a certain time.
-* **Collateral**: Ergs are used as collateral to cover negative LETS balance.
+* **Collateral**: Ergs are used as collateral to cover negative LETS balance. The number of ergs locked by a sender must cover the negative LETS balance in the corresponding output.
 
-We can tweak the above basic LETS as follows.
+We can tweak the above basic LETS as follows. 
 
 ### LETS-2: Zero Sum, No collateral
 
@@ -110,18 +110,22 @@ The difference from LETS-1 is that a member must spend a certain minimum number 
 ### LETS-3: Positive Sum, Time-locked Ergs
 
 The above two variations require the total LETS balance to be always zero. This variant requires all members to have a positive (or zero) LETS balance.
-The difference from LETS-1 and LETS-2 is that: 
+The key difference is that: 
 
 * **Positive Sum**: The sum of the LETS balances of all member boxes is positive.
 * **Non-negative member balance**: The LETS balance of every member must be non-negative. 
-* **Time-locked ergs**: When joining, a member must put in at least a certain number of ergs. The LETS balance of the box is accordingly set to a positive value based on the value of ergs at that time. The ergs are locked for a certain minimum amount of time and can be withdrawn thereafter in exchange for the LETS balance at the current rate. 
+* **Time-locked ergs**: When joining, a member must put in at least a certain number of ergs. The LETS balance of the box is set to a positive value based on the value of ergs at that time. The ergs are locked for a certain minimum amount of time and can be withdrawn thereafter in exchange for the LETS balance at the current rate. 
 
 ### LETS-4: Positive Sum, Joining Fee
 
-This is similar to LETS-3 but with a small variation discussed below:
+This is similar to LETS-3 but with some small variations:
 * **Positive Sum**: The sum of the LETS balances of all member boxes is positive.
 * **Non-negative member balance**: The LETS balance of every member must be non-negative. 
 * **Non-refundable ergs**: When joining, a member pays at least a certain number of ergs as joining fee. The newly created membership box has a positive LETS balance as per the value of ergs at that time. The ergs are sent to a committee address as in LETS-2.  
- 
 
+The following table summarizes the variants:
 
+|   |Zero Sum|Positive Sum|
+|---|---|---|
+|**Time-locked ergs**|LETS-1|LETS-3|
+|**Non-refundable ergs**|LETS-2|LETS-4|
