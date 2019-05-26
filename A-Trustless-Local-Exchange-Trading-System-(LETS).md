@@ -31,8 +31,10 @@ To prevent spam and DDoS attacks, we require at least some minimum number of erg
 	   b.R6[Long].get <= HEIGHT // store the creation height in R6
 	}
 	val numLetsBoxes = OUTPUTS.filter({(b:Box) => isLets(b)}).size
+	
 	tokenBox.tokens(0)._1 == SELF.tokens(0)._1 &&
-	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes
+	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes &&
+	tokenBox.propositionBytes == SELF.propositionBytes
 
 A LETS member's box is protected by the script below, whose hash `memberBoxScriptHash` is used above.
 
