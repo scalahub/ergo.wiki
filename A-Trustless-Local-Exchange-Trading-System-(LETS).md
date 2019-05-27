@@ -91,7 +91,7 @@ Compared to the managed LETS, the above system has the following differences:
 * **No membership record**: Unlike the managed LETS, We don't store any membership information here. 
 * **Multiple-boxes**: A person can create multiple membership boxes, which is permitted. We only require each box to have a minimum number of ergs locked in it. 
 
-### LETS-1: Basic variant
+### LETS-1: Basic variant: Zero sum, Collateral
 
 The above is the basic variant, which we call **LETS-1**. It has the following features:
 * **Zero Sum**: The sum of the LETS balances of all member boxes is zero.
