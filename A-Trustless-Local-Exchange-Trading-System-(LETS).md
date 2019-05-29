@@ -67,8 +67,8 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	val letsBalIn = letsInputs.map(getLetsBalance).fold(0L, {(l:Long, r:Long) => l + r})
 	val letsBalOut = letsOutputs.map(getLetsBalance).fold(0L, {(l:Long, r:Long) => l + r})
 
-	// sender box can contain less amount of ergs (sender may withdraw ergs provided that
-	// any negative LETS balance of sender in out is backed by sufficient ergs)
+	// sender box can contain less amount of ergs (sender may withdraw ergs provided 
+	// that any negative LETS balance of sender in out is backed by sufficient ergs)
 	val correctErgs = out.value >= -outBalance * rate && (
 	  out.value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
 	)
