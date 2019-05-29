@@ -52,4 +52,4 @@ This step requires an API key to have been set as described above. When running 
 
 Afer the wallet is initialized it needs to be unlocked by making a POST request to `/wallet/unlock` with data `body: {"pass": "123"}`. (Note: use the password you had chosen at initialization stage)
 
-Details of wallet are described [here](https://github.com/scalahub/ergo/wiki/Setting-up-your-Ergo-wallet#using-the-wallet-for-the-first-time).
+Details of wallet are described [here](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration).
