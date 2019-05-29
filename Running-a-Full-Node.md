@@ -52,4 +52,4 @@ When running the node for the first time, the wallet needs to be initialized via
 
 Afer the wallet is initialized it needs to be unlocked by making a POST request to `/wallet/unlock` with data `body: {"pass": "123"}`. (Note: use the password you had chosen at initialization stage)
 
-Details of wallet are described [here](https://github.com/scalahub/ergo/wiki/Setting-up-your-Ergo-wallet#using-the-wallet-for-the-first-time)
+Details of wallet are described [here](https://github.com/scalahub/ergo/wiki/Setting-up-your-Ergo-wallet#using-the-wallet-for-the-first-time).
