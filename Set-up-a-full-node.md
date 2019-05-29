@@ -34,7 +34,7 @@ For default settings, the API is available at [`127.0.0.1:9052`](https://127.0.0
 
 ## Setting an API key
 
-For accessing any protected methods (such as from the wallet API) you must configure `apiKeyHash` parameter in the node configuration file:
+For accessing any protected methods in the REST API (such as the wallet methods), you must configure the `apiKeyHash` parameter in the node configuration file:
 
    `scorex.restApi.apiKeyHash = "replace_this_with_your_unique_api_key_hash"`
 
