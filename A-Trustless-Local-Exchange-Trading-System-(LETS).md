@@ -67,8 +67,8 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	val letsBalIn = letsInputs.map(getLetsBalance).fold(0L, {(l:Long, r:Long) => l + r})
 	val letsBalOut = letsOutputs.map(getLetsBalance).fold(0L, {(l:Long, r:Long) => l + r})
 
-	// sender box can contain less amount of ergs (sender may withdraw ergs provided that any
-	// negative LETS balance of sender is backed by sufficient ergs)
+	// sender box can contain less amount of ergs (sender may withdraw ergs provided that
+	// any negative LETS balance of sender in out is backed by sufficient ergs)
 	val correctErgs = out.value >= -outBalance * rate && (
 	  out.value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
 	)
@@ -81,7 +81,7 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	out.tokens(0)._1 == letsTokenID && // corresponding output has the right token
 	validRateOracle &&            // oracle providing rate has the correct "rate token"
 	letsBalIn == letsBalOut &&    // total LETS balance is preserved in the transaction
-	letsInputs.size == 2 && letsOutputs.size == 2 &&  // only two LETS inputs and outputs
+	letsInputs.size == 2 && letsOutputs.size == 2 &&  // only two LETS inputs, outputs
 	out.propositionBytes == SELF.propositionBytes &&  // output is a LETS box ...
 	out.R5[SigmaProp].get == pubKey &&                // ... with the right pub key
 	out.R6[Long].get == SELF.R6[Long].get &&          // ... and creation height
