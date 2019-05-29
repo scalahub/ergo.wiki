@@ -1,4 +1,4 @@
-# How to run a full Ergo node
+# How to set up and configure a full Ergo node
 
 This tutorial explains how to install and configure an Ergo node.
 
