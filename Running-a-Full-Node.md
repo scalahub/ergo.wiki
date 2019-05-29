@@ -23,6 +23,8 @@ An Ergo node provides a REST API accessible via HTTP. The full API specification
 
 For default settings, the API is available at [`127.0.0.1:9052`](https://127.0.0.1:9052). You can use swagger at [`127.0.0.1:9052/swagger`](http://127.0.0.1:9052/swagger) to make API requests. To access protected API routes (such as for wallet), you must provide your secret phrase in the request headers `[api_key, Content-Type]`, or click the `Authorize` button in swagger and enter your secret there.
 
+## Setting the API Key
+
 For accessing any protected methods (such as from the wallet API) you must configure `apiKeyHash` parameter in the node configuration file:
 
    `scorex.restApi.apiKeyHash = "replace_this_with_your_unique_api_key_hash"`
