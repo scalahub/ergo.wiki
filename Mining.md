@@ -10,7 +10,7 @@ Ergo mining requires one configured and synchronized Ergo node and at least one 
 
 ## Configuring a full node
 
-To configure a full node check this [manual](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node). To support an external miner (which is what we will be using), you should have the following settings in your config file:
+To configure a full node check this [manual](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node). To support an external miner (which is what we will be using), you should have the following settings in your node config file:
 ```
 ergo.mining.mining = true
 ergo.mining.useExternalMiner = true
