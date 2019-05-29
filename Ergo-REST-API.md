@@ -1,5 +1,3 @@
-# Ergo REST API
-
 An Ergo node provides a REST API accessible via HTTP. The full API specification (in OpenAPI format) is available [here](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/api/openapi.yaml). 
 
 ## Accessing the API
