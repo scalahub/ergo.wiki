@@ -85,8 +85,8 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	out.propositionBytes == SELF.propositionBytes &&  // output is a LETS box ...
 	out.R5[SigmaProp].get == pubKey &&                // ... with the right pub key
 	out.R6[Long].get == SELF.R6[Long].get &&          // ... and creation height
-	(receiver ||               // either current input box belongs to receiver ...
-	  (pubKey && correctErgs)  // ... or a signature is present and out has correct ergs
+	(receiver ||              // either current input box belongs to receiver ...
+	  (pubKey && correctErgs) // ... or signature is present and out has correct ergs
 	)
 
 The transaction spending a box with the above script requires:
