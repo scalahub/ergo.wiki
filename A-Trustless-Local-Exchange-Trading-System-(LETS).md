@@ -22,23 +22,23 @@ A LETS box represents a LETS member and must be used for a LETS transaction. A L
 To prevent spam and DDoS attacks, we require at least some minimum number of ergs (`minErgsToJoin`) to be locked in the newly created member's box. The ergs will be locked until at least `minWithdrawTime` number of blocks have been mined. A box is allowed to have a negative LETS balance upto the amount that can be covered by the locked ergs (using the rate at the time of trade). 
 
 	// a tokenBox stores the membership tokens.
-	val tokenBox = OUTPUTS(0) // first output should contain remaining LETS tokens
+	val tokenBox = OUTPUTS(0) // first output contains remaining LETS tokens
 	def isLets(b:Box) = {
 	   // A LETS box must have exactly 1 membership token in tokens(0)
 	   b.tokens(0)._1 == letsTokenID && b.tokens(0)._2 == 1 &&
 	   blake2b256(b.propositionBytes) == memberBoxScriptHash &&
 	   SELF.R4[Long].get == 0 && // start the box with zero LETS balance
-	   b.value >= minErgsToJoin && // the box must contain some min number of ergs
-		  b.R6[Long].get <= HEIGHT // store the creation height in R6
+	   b.value >= minErgsToJoin && // the box must contain some minimum ergs
+	   b.R6[Long].get <= HEIGHT // store the creation height in R6
 	}
 
 	// how many lets boxes creared in the tx
 	val numLetsBoxes = OUTPUTS.filter({(b:Box) => isLets(b)}).size
 
-								     // In the transaction...
-	tokenBox.tokens(0)._1 == SELF.tokens(0)._1 &&                //  token id is preserved
-	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes && //  quantity is preserved
-	tokenBox.propositionBytes == SELF.propositionBytes           //  script is preserved
+	// In the transaction following is preserved for the token box ...
+	tokenBox.tokens(0)._1 == SELF.tokens(0)._1 &&                //  token id
+	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes && //  quantity
+	tokenBox.propositionBytes == SELF.propositionBytes           //  script
 
 A LETS member's box is protected by the script below, whose hash `memberBoxScriptHash` is used above.
 
@@ -49,7 +49,8 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	val createdAt = SELF.R6[Long].get    // height at which current input was mined
 
 	val index = getVar[Int](0).get       // index of the corresponding output
-	val outBalance = OUTPUTS(index).R4[Long].get // LETS balance of the output
+	val out = OUTPUTS(index)
+	val outBalance = out.R4[Long].get    // LETS balance of the output
 
 	// A LETS box is one that has the same script as the current box
 	val isMemberBox = {(b:Box) => b.propositionBytes == SELF.propositionBytes}
@@ -59,8 +60,7 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 	// The current input belongs to the receiver if its LETS balance increases
 	// There may be some ergs in receiver's input box. We need to ensure that
 	// the receiver's output box also contains the same amount of ergs as input
-	val receiver = outBalance > inBalance &&
-		       OUTPUTS(index).value == SELF.value
+	val receiver = outBalance > inBalance && out.value == SELF.value
 
 	val getLetsBalance = {(b:Box) => b.R4[Long].get}   // returns LETS balance of a box
 
@@ -69,24 +69,24 @@ A LETS member's box is protected by the script below, whose hash `memberBoxScrip
 
 	// sender box can contain less amount of ergs (sender may withdraw ergs provided that any
 	// negative LETS balance of sender is backed by sufficient ergs)
-	val correctErgs = OUTPUTS(index).value >= -outBalance * rate && (
-	  OUTPUTS(index).value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
+	val correctErgs = out.value >= -outBalance * rate && (
+	  out.value >= SELF.value || SELF.R6[Long].get + minWithdrawTime > HEIGHT
 	)
 
-	// for receiver, we don't touch the erg balance, since a receiver is not actively involved
-	// in the transaction
+	// for the receiver, we don't touch the erg balance, 
+	// since a receiver is not actively involved in the transaction
 
-	inBalance != outBalance &&       // some transaction should occur and balance must change
-	SELF.tokens(0)._1 == letsTokenID &&            // the current input has the right token
-	OUTPUTS(index).tokens(0)._1 == letsTokenID &&  // corresponding output has the right token
-	validRateOracle &&               // oracle providing rate has the correct "rate token"
-	letsBalIn == letsBalOut &&       // total LETS balance is preserved in the transaction
-	letsInputs.size == 2 && letsOutputs.size == 2 &&   // only two LETS inputs and outputs
-	OUTPUTS(index).propositionBytes == SELF.propositionBytes &&  // output is a LETS box ...
-	OUTPUTS(index).R5[SigmaProp].get == pubKey &&                // ... with the right pub key
-	OUTPUTS(index).R6[Long].get == SELF.R6[Long].get &&          // ... and creation height
+	inBalance != outBalance && // some transaction should occur and balance must change
+	SELF.tokens(0)._1 == letsTokenID && // the current input has the right token
+	out.tokens(0)._1 == letsTokenID && // corresponding output has the right token
+	validRateOracle &&            // oracle providing rate has the correct "rate token"
+	letsBalIn == letsBalOut &&    // total LETS balance is preserved in the transaction
+	letsInputs.size == 2 && letsOutputs.size == 2 &&  // only two LETS inputs and outputs
+	out.propositionBytes == SELF.propositionBytes &&  // output is a LETS box ...
+	out.R5[SigmaProp].get == pubKey &&                // ... with the right pub key
+	out.R6[Long].get == SELF.R6[Long].get &&          // ... and creation height
 	(receiver ||               // either current input box belongs to receiver ...
-	  (pubKey && correctErgs)  // ... or a signature is present and output box has correct ergs
+	  (pubKey && correctErgs)  // ... or a signature is present and out has correct ergs
 	)
 
 The transaction spending a box with the above script requires:
