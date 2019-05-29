@@ -17,7 +17,7 @@ To run an Ergo node you need JRE version >= 8 to be installed. One way to instal
 When the environment is ready it is time to download the latest [Ergo client release](https://github.com/ergoplatform/ergo/releases/) and create a configuration file.
 All parameters are described in the [default configuration file](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/application.conf). In your configuration file, you only need to rewrite parameters that you want to change from the default values. As an example, you can check the [sample configuration file](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/nodeTestnet/application.conf) for the latest testnet which contains only the important parameters.
 
-## Configure the API
+## Accessing the API
 
 An Ergo node provides a REST API accessible via HTTP. The full API specification (in OpenAPI format) is available [here](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/api/openapi.yaml). 
 
