@@ -1,5 +1,3 @@
-## Ergo Wallet
-
 An Ergo node provides a built-in wallet for storing private keys and signing transactions. The following describes how to set up and protect your Ergo wallet. 
 
 The wallet uses the [BIP39 standard](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) to generate a seed from a mnemonic sentence, which is then used to generate the private key. You can use your own mnemonic sentence composed of the words from [one of these wordists](https://github.com/ergoplatform/ergo-wallet/tree/master/src/main/resources/wordlist) if you want to.
