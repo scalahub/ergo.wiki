@@ -17,7 +17,16 @@ To run an Ergo node you need JRE version >= 8 to be installed. One way to instal
 When the environment is ready it is time to download the latest [Ergo client release](https://github.com/ergoplatform/ergo/releases/) and create a configuration file.
 All parameters are described in the [default configuration file](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/application.conf). In your configuration file, you only need to rewrite parameters that you want to change from the default values. As an example, you can check the [sample configuration file](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/nodeTestnet/application.conf) for the latest testnet which contains only the important parameters.
 
-## Accessing the API
+## Running the Ergo node
+
+To run a node from `ergo-assembly-<version>.jar` binary and `ergo.conf` configuration file execute:
+```
+$ java -jar ergo-assembly-<version>.jar ergo.conf
+```
+
+To make sure the node is running, open [`127.0.0.1:9052/info`](http://127.0.0.1:9052/info) in your browser. This will return general information about your node. 
+
+## Using the REST API
 
 An Ergo node provides a REST API accessible via HTTP. The full API specification (in OpenAPI format) is available [here](https://github.com/ergoplatform/ergo/blob/master/src/main/resources/api/openapi.yaml). 
 
@@ -34,15 +43,6 @@ For accessing any protected methods (such as from the wallet API) you must confi
 The following REST API endpoint also provides a (non-protected) method to compute this:
 
    [`/utils/hashBlake2b`](http://127.0.0.1:9052/swagger#/utils/hashBlake2b)
-
-## Running the Ergo node
-
-To run a node from `ergo-assembly-<version>.jar` binary and `ergo.conf` configuration file execute:
-```
-$ java -jar ergo-assembly-<version>.jar ergo.conf
-```
-
-To make sure the node is running, open [`127.0.0.1:9052/info`](http://127.0.0.1:9052/info) in your browser. This will return general information about your node. 
 
 ## Initialize the wallet
 
