@@ -10,7 +10,7 @@ For accessing any protected methods you must configure `apiKeyHash` parameter in
 
    `scorex.restApi.apiKeyHash = "replace_this_with_your_unique_api_key_hash"`
 
-   The parameter is the hex-encoded Blake2b256 hash of your secret phrase that will be used to authenticate your API requests. You can use this [python script](https://gist.github.com/oskin1/704ef3fba8d40bb1e7691919bf1e9cf9/) or any other script to calculate the blake2b hash for this purpose. The secret phrase acts as an API key and can be any string but please ensure that it remains secret and is not sent to any untrusted services. 
+   The parameter is the hex-encoded Blake2b256 hash of your secret phrase that will be used to authenticate your API requests. You can use this [Python script](https://gist.github.com/oskin1/704ef3fba8d40bb1e7691919bf1e9cf9/) or any other script to calculate the blake2b hash for this purpose. The secret phrase acts as an API key and can be any string but please ensure that it remains secret and is not sent to any untrusted services. 
 
 The following REST API endpoint also provides a (non-protected) method to compute the hash:
 
