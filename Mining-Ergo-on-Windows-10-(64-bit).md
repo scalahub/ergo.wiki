@@ -41,19 +41,29 @@ Note the directory where the binaries are installed. Call this the **OpenSSL dir
 Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node/_edit) for instructions on downloading and running a full Ergo node. In summary, the steps are as follows: 
 
 1. Download the latest [release jar](https://github.com/ergoplatform/ergo/releases/) (or compile it yourself from source). 
-
-2. [Configure the REST API](https://github.com/ergoplatform/ergo/wiki/Ergo-REST-API#setting-an-api-key) by adding the API key hash.
-3. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
-4. [Run the node](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#running-the-ergo-node) and let it sync. 
+2. Edit the configuration file to have the following: 
+   ```
+   ergo.mining.mining = true
+   ergo.mining.useExternalMiner = true
+   ```
+3. [Configure the REST API](https://github.com/ergoplatform/ergo/wiki/Ergo-REST-API#setting-an-api-key) by adding the API key hash.
+4. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
+5. [Run the node](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#running-the-ergo-node) and let it sync. 
 
 ## Run the Ergo miner
 In the following, **miner directory** is the folder containing `miner.exe`. Before continuing, please ensure that your Ergo full node is configured and running. 
 
 1. Copy the `libcurl.dll` file from **libcurl directory** to **miner directory**.
 2. Create a file `config.json` in **miner directory** having the following structure:
-`{ "seed" : "**mnemonic sentence**", "node" : "https://127.0.0.1", "keepPrehash" : false }`
+   ```
+   {
+     "seed" : "replace with your mnemonic sentence", 
+     "node" : "https://127.0.0.1", 
+     "keepPrehash" : false
+   }
+   ```
 
-   If your mnemonic sentence is protected by password, add an option `"seedPass": "your_password"` to the configuration.
+   If your mnemonic sentence is protected by password, then add an option `"seedPass": "your_password"` to the configuration.
 
    The mode of execution with `keepPrehash` option:
     1. `true` -- Enable total unfinalized prehashes array (5GiB) reusage. ( Should only be used if your CUDA devices have >= 8GiB memory)
