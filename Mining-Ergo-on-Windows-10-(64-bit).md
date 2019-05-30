@@ -5,7 +5,7 @@ In summary, the following high-level steps are needed:
 1. Install the necessary software.
 2. Download and compile the source code of the miner.
 3. Run a full Ergo node.
-4. Configure and run the Ergo miner.
+4. Run the Ergo miner.
 
 ## Install the necessary software
 To perform the steps, you must have a PC with a compatible GPU and Windows 10 (64 bit) installed.
@@ -26,7 +26,7 @@ Note the directory where the binaries are installed. Call this the **OpenSSL dir
 
 ## Download and compile the miner
 
-1. Clone the repository (or download the zip) from  
+1. Clone the [miner source repository](https://github.com/ergoplatform/Autolykos-GPU-miner.git).
 2. Edit the `secp256k1/buildwin.cmd` file in the folder where the miner source is located. 
    Change `OPENSSL_DIR` to point to **OpenSSL directory** and `LIBCURL_DIR` to point to **libcurl directory**. 
    Optionally change `CUDA_COMPUTE_ARCH` to GPU code architecture.
@@ -36,19 +36,29 @@ Note the directory where the binaries are installed. Call this the **OpenSSL dir
 5. In the command prompt, change directory to `<miner_src_folder>\secp256k1` and run `buildwin.cmd`
 7. If everything goes well then `miner.exe` should be present in `secp256k1` directory.
 
-## Download the Ergo node binary
+## Run a full Ergo node.
 
-Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node/_edit) for instructions on downloading and running a full Ergo node. In summary, download the latest [release jar](https://github.com/ergoplatform/ergo/releases/) (or compile it yourself from source). 
+Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node/_edit) for instructions on downloading and running a full Ergo node. In summary, the steps are as follows: 
 
-## Run (Windows 64-bit)
+1. Download the latest [release jar](https://github.com/ergoplatform/ergo/releases/) (or compile it yourself from source). 
 
-- Create a config.json file in miner directory with following structure:
-`{ "seed" : "seedstring", "node" : "https://127.0.0.1", "keepPrehash" : false }`
+2. [Configure the REST API](https://github.com/ergoplatform/ergo/wiki/Ergo-REST-API#setting-an-api-key) by adding the API key hash.
+3. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
+4. [Run the node](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#running-the-ergo-node) and let it sync. 
 
-If your seed mnemonic string is protected by password, add option `"seedPass": "yourpassword"` to your configuration.
+## Run the Ergo miner
+In the following, **miner directory** is the folder containing `miner.exe`. Before continuing, please ensure that your Ergo full node is configured and running. 
 
-The mode of execution with `keepPrehash` option:
-1. `true` -- enable total unfinalized prehashes array (5GiB) reusage. ( Should only be used if your CUDA devices have >= 8GiB memory)
-2. `false` -- prehash recalculation for each block. (For CUDA devices with >= 3GiB memory)
+1. Copy the `libcurl.dll` file from **libcurl directory** to **miner directory**.
+2. Create a file `config.json` in **miner directory** having the following structure:
+`{ "seed" : "**mnemonic sentence**", "node" : "https://127.0.0.1", "keepPrehash" : false }`
 
-To change CUDA devices available to the miner change environment variable `CUDA_VISIBLE_DEVICES` , for example ` set CUDA_VISIBLE_DEVICES="0,1" `
+   If your mnemonic sentence is protected by password, add an option `"seedPass": "your_password"` to the configuration.
+
+   The mode of execution with `keepPrehash` option:
+    1. `true` -- Enable total unfinalized prehashes array (5GiB) reusage. ( Should only be used if your CUDA devices have >= 8GiB memory)
+    2. `false` -- Prehash recalculation for each block. (For CUDA devices with >= 3GiB memory)
+
+   To change CUDA devices available to the miner change environment variable `CUDA_VISIBLE_DEVICES` , for example ` set CUDA_VISIBLE_DEVICES="0,1" `
+3. Unlock the wallet of the Ergo node [using the REST API](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#unlocking-the-wallet).
+4. Run the miner using `miner.exe config.json`.
