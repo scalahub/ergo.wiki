@@ -15,8 +15,7 @@ Since we desire a trustless LETS, we cannot depend on any trusted group of peopl
 
 We will only assume a trusted _pricing oracle_ that gives the current rate of euros to ergs identified by some global id (`rateTokenID`) and a singleton box containing exactly one token with this id. This box also contains the rate of ergs to euros at any given period of time. The rate is updated by spending this box and creating another singleton box with the new rate.
 
-At any instance, our LETS is defined by a global _LETS token box_ that contains some LETS membership tokens. This box is protected by the script given below. The token ID uniquely defines the attributes of the LETS in use, such as the location, the currency unit, the pricing oracle's ID, etc. 
-One or more users can spend this box and create their individual LETS boxes as outputs of the transaction. The box is initially started with, say, 10000 LETS membership tokens. 
+At any instance, our LETS is uniquely defined by a global _LETS token box_ that contains some LETS membership tokens with id `letsTokenID`. This box defines the LETS parameters such as the location, the currency unit, `rateTokenID`, etc. The token box is initially started with, say, 10000 LETS membership tokens. One or more users can spend this box and create their individual _LETS boxes_ as outputs of the transaction. 
 
 A LETS box represents a LETS member and must be used for a LETS transaction. A LETS transaction is between two LETS members, one being the sender and the other the receiver, such that the sender transfers some positive amount of the LETS currency (local euros) to the receiver. Such a transaction consumes the member's boxes and recreates them as output with the updated balance.   
 
@@ -43,7 +42,7 @@ To prevent spam and DDoS attacks, we require at least some minimum number of erg
 	tokenBox.tokens(0)._2 == SELF.tokens(0)._2 - numLetsBoxes && //  quantity
 	tokenBox.propositionBytes == SELF.propositionBytes           //  script
 
-A LETS member's box is protected by the script below, whose hash `memberBoxScriptHash` is used above.
+A LETS member's box is protected by the script below, whose hash `memberBoxScriptHash` is used above. For simplicity, the script only allows a single (sender, receiver) pair per transaction. 
 
 	val validRateOracle = CONTEXT.dataInputs(0).tokens(0)._1 == rateTokenID
 	val rate = CONTEXT.dataInputs(0).R4[Int].get
@@ -143,3 +142,5 @@ The following table summarizes the variants:
 |---|---|---|
 |**Collateral**|LETS-1|LETS-3|
 |**No collateral**|LETS-2|LETS-4|
+
+A more advanced variant can allow multiple senders and receivers that do not have to be in pairs.
