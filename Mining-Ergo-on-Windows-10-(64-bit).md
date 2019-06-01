@@ -36,7 +36,7 @@ Note the directory where the binaries are installed. Call this the **OpenSSL dir
 5. In the command prompt, change directory to `<miner_src_folder>\secp256k1` and run `buildwin.cmd`
 7. If everything goes well then `miner.exe` should be present in `secp256k1` directory.
 
-## Run a full Ergo node.
+## Run a full Ergo node
 
 Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node/_edit) for instructions on downloading and running a full Ergo node. In summary, the steps are as follows: 
 
