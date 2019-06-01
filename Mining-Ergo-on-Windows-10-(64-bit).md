@@ -19,7 +19,7 @@ To perform the steps, you must have a PC with a compatible GPU and Windows 10 (6
 
    `<libcurl_src_folder>\builds\libcurl-vc-x64-release-dll-ipv6-sspi-winssl\bin\`
 
-3. Download the [`Win64 OpenSSL v1.0.2` installer](https://slproweb.com/products/Win32OpenSSL.html) from slproweb.com and run it. The download should be named `Win64 OpenSSL v1.0.2`, where `x` is any letter. 
+3. Download the [`Win64 OpenSSL v1.0.2` installer](https://slproweb.com/products/Win32OpenSSL.html) from slproweb.com and run it. The download should be named `Win64 OpenSSL v1.0.2x`, where `x` is any letter. 
 Note the directory where the binaries are installed. Call this the **OpenSSL directory**. As an example, this could be:
 
    `C:\OpenSSL-Win64`
