@@ -1,4 +1,3 @@
-# Autolykos CUDA-miner
 This article describes how to compile and configure the Ergo external miner on a Windows 10 (64 bit) PC.
 
 In summary, the following high-level steps are needed:
