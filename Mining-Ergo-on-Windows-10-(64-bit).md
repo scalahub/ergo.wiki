@@ -57,7 +57,7 @@ Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-
    ergo.mining.useExternalMiner = true
    ```
 3. [Configure the REST API](https://github.com/ergoplatform/ergo/wiki/Ergo-REST-API#setting-an-api-key) by adding the API key hash.
-4. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
+4. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-documentation#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
 5. [Run the node](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#running-the-ergo-node) and let it sync. 
 
 ## Run the Ergo miner
