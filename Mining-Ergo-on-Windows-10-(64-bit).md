@@ -80,5 +80,5 @@ In the following, **miner directory** is the folder containing `miner.exe`. Befo
     2. `false` -- Prehash recalculation for each block. (For CUDA devices with >= 3GiB memory)
 
    To change CUDA devices available to the miner change environment variable `CUDA_VISIBLE_DEVICES`, for example ` set CUDA_VISIBLE_DEVICES="0,1" `
-3. Unlock the wallet of the Ergo node [using the REST API](https://github.com/ergoplatform/ergo/wiki/Wallet-configuration#unlocking-the-wallet).
+3. Unlock the wallet of the Ergo node [using the REST API](https://github.com/ergoplatform/ergo/wiki/Wallet-documentation#unlocking-the-wallet).
 4. Run the miner using `miner.exe config.json`.
