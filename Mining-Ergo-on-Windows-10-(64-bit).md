@@ -7,8 +7,8 @@ In summary, the following high-level steps are needed:
 4. Run the Ergo miner.
 
 ## Prerequisites 
-* Windows 10 64 Bit (tested on Professional edition)
-* Nvidia graphics card installed and recognized (tested on GTX 1660 and 1070)
+* Windows 10 64 Bit
+* A supported Nvidia graphics card installed and recognized by Windows
 
 ## Install the necessary software
 To perform the steps, you must have a PC with a compatible GPU and Windows 10 (64 bit) installed.
@@ -20,7 +20,9 @@ To perform the steps, you must have a PC with a compatible GPU and Windows 10 (6
    You can find this folder by opening a command prompt in `C:\` and issuing the command `dir /a/s/b cl.exe`.
 
    **Note:** This was tested on MS Visual Studio 2017. Later or earlier versions may not work. 
-2. Install the CUDA toolkit from Nvidia [(link)](https://developer.nvidia.com/cuda-downloads).
+2. Install the CUDA toolkit from Nvidia [(link)](https://developer.nvidia.com/cuda-downloads). 
+
+   **Note:** This step will not work if a compatible GPU is not found.
 3. Build libcurl from sources with Visual Studio toolchain [(instructions)](https://medium.com/@chuy.max/compile-libcurl-on-windows-with-visual-studio-2017-x64-and-ssl-winssl-cff41ac7971d). You will need [`Windows Git`](https://git-scm.com/download/win) to be installed before this step. Note the root folder of the Git repository where you cloned. Call this the **libcurl directory**. As an example, this could be:
 
    `c:\users\someuser\Downdloads\curl`
@@ -48,13 +50,12 @@ The commands below must be run in a `cmd` shell that was opened *after* the CUDA
 
 ## Run a full Ergo node
 
-Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node/_edit) for instructions on downloading and running a full Ergo node. In summary, the steps are as follows: 
+Refer to [this article](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node) for instructions on downloading and running a full Ergo node. In summary, the steps are as follows: 
 
 1. Download the latest [release jar](https://github.com/ergoplatform/ergo/releases/) (or compile it yourself from source). 
 2. Edit the configuration file to have the following: 
    ```
-   ergo.mining.mining = true
-   ergo.mining.useExternalMiner = true
+   ergo.node.mining = true
    ```
 3. [Configure the REST API](https://github.com/ergoplatform/ergo/wiki/Ergo-REST-API#setting-an-api-key) by adding the API key hash.
 4. [Initialize the wallet](https://github.com/ergoplatform/ergo/wiki/Wallet-documentation#using-the-wallet-for-the-first-time) and note down the **mnemonic sentence** returned by the API. This will be needed in the next step. 
