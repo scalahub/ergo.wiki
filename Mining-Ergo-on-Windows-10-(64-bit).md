@@ -77,7 +77,7 @@ In the following, **miner directory** is the folder containing `miner.exe`. Befo
    If your mnemonic sentence is protected by password, then add an option `"seedPass": "your_password"` to the configuration.
 
    The mode of execution with `keepPrehash` option:
-    1. `true` -- Enable total unfinalized prehashes array (5GiB) reuse. ( Should only be used if your CUDA devices have >= 8GiB memory)
+    1. `true` -- Enable total unfinalized prehashes array (5GiB) reuse. (Should only be used if your CUDA devices have >= 8GiB memory)
     2. `false` -- Prehash recalculation for each block. (For CUDA devices with >= 3GiB memory)
 
    To change CUDA devices available to the miner change environment variable `CUDA_VISIBLE_DEVICES`, for example ` set CUDA_VISIBLE_DEVICES="0,1" `
