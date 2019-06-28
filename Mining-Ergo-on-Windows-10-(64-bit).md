@@ -68,13 +68,13 @@ In the following, **miner directory** is the folder containing `miner.exe`. Befo
 2. Create a file `config.json` in **miner directory** having the following structure:
    ```
    {
-     "seed" : "replace with your mnemonic sentence", 
+     "mnemonic" : "replace with your mnemonic sentence", 
      "node" : "https://127.0.0.1", 
      "keepPrehash" : false
    }
    ```
 
-   If your mnemonic sentence is protected by password, then add an option `"seedPass": "your_password"` to the configuration.
+   If your mnemonic sentence is protected by password, then add an option `"mnemonicPass": "your_password"` to the configuration.
 
    The mode of execution with `keepPrehash` option:
     1. `true` -- Enable total unfinalized prehashes array (5GiB) reuse. (Should only be used if your CUDA devices have >= 8GiB memory)
