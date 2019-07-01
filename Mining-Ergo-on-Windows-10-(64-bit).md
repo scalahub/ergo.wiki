@@ -23,11 +23,11 @@ To perform the steps, you must have a PC with a compatible GPU and Windows 10 (6
 2. Install the CUDA toolkit from Nvidia [(link)](https://developer.nvidia.com/cuda-downloads). 
 
    **Note:** This step will not work if a compatible GPU is not found.
-3. Build libcurl from sources with Visual Studio toolchain [(instructions)](https://medium.com/@chuy.max/compile-libcurl-on-windows-with-visual-studio-2017-x64-and-ssl-winssl-cff41ac7971d). You will need [`Windows Git`](https://git-scm.com/download/win) to be installed before this step. Note the root folder of the Git repository where you cloned. Call this the **libcurl directory**. As an example, this could be:
+3. Build libcurl from sources with Visual Studio toolchain [(instructions)](https://medium.com/@chuy.max/compile-libcurl-on-windows-with-visual-studio-2017-x64-and-ssl-winssl-cff41ac7971d). You will need [Windows Git](https://git-scm.com/download/win) to be installed before this step. Note the root folder of the Git repository where you cloned. Call this the **libcurl directory**. As an example, this could be:
 
    `c:\users\someuser\Downdloads\curl`
 
-4. Download the [`Win64 OpenSSL v1.0.2` installer](https://slproweb.com/products/Win32OpenSSL.html) from slproweb.com and run it. The download should be named `Win64 OpenSSL v1.0.2x`, where `x` is any letter. 
+4. Download the [Win64 OpenSSL v1.0.2 installer](https://slproweb.com/products/Win32OpenSSL.html) from slproweb.com and run it. The download should be named `Win64 OpenSSL v1.0.2x`, where `x` is any letter. 
 Note the directory where the binaries are installed. Call this the **OpenSSL directory**. As an example, this could be:
 
    `C:\OpenSSL-Win64`
