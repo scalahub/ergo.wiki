@@ -1,5 +1,3 @@
-Welcome to the ergo wiki!
-
 This page describes Ergo development resources.
 
 AppKit 
@@ -35,3 +33,6 @@ Ergo Notary command-line tool
 
 Crowdfunding in the real world
 * https://www.ergoforum.org/t/simple-crowdfunding/70/2
+
+Token issuance standard and oracles
+* https://www.ergoforum.org/t/asset-issuance-standard-and-oracles/43
