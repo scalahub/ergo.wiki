@@ -1,9 +1,23 @@
 Welcome to the ergo wiki!
 
-This page describes the main steps to set up and start mining Ergo after the main net launch.
+This page describes Ergo development resources.
 
-The following summarizes the steps needed:
-1. Keep the miner compiled and configured. 
-2. Keep a node configured 
-3. Ensure that a mnemonic is set up for your wallet and miner.
-4. Ensure that conf files have the correct URL.
+AppKit 
+https://github.com/aslesarenko/ergo-appkit
+
+ErgoForums
+https://www.ergoforum.org/
+
+ErgoTool
+https://github.com/aslesarenko/ergo-appkit-examples/tree/scala-examples
+
+dApp standard
+https://www.ergoforum.org/t/universal-dapp-interface-package-standard/153
+
+EIPs
+https://github.com/ergoplatform/eips
+
+Kiosk
+https://github.com/scalahub/Kiosk
+
+
