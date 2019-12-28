@@ -20,4 +20,18 @@ https://github.com/ergoplatform/eips
 Kiosk
 https://github.com/scalahub/Kiosk
 
+Scala Performance Style Guide
+https://www.ergoforum.org/t/scala-performance-style-guide/95
 
+Ergo Typescript
+https://github.com/coinbarn/ergo-ts
+https://www.ergoforum.org/t/typescript-library-for-ergo-with-the-support-of-custom-tokens-and-complex-transactions/144
+
+P2S playground
+https://www.ergoforum.org/t/ergo-p2s-playground/77
+
+Ergo Notary command-line tool
+https://www.ergoforum.org/t/ergo-notary-command-line-tool/75
+
+Crowdfunding in the real world
+https://www.ergoforum.org/t/simple-crowdfunding/70/2
