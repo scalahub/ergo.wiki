@@ -1,5 +1,8 @@
 This page describes Ergo development resources.
 
+Awesome Ergo (Official development resource page)
+* https://github.com/ergoplatform/awesome-ergo
+
 AppKit 
 * https://github.com/aslesarenko/ergo-appkit
 
