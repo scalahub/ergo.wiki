@@ -37,7 +37,7 @@ to deal with collections using metaphors such as `foreach`, `exists`, `fold`, et
 which can be used to get the Ergo address
 corresponding to some arbitrary ErgoScript program. Please use the P2S playground only for experiments and not for storing any large amounts.
 
-### Anyone-Can-Spend Addresses
+### Anyone-Can-Spend Scripts
 
 The simplest ErgoScript program is a single boolean predicate such as:
 
@@ -53,7 +53,7 @@ A slightly more complex "anyone-can-spend" scripts is:
 
     true && (false || true)     // address NwAyzZpF2KcXAGBJvPrAH 
 
-### No-one-Can-Spend Addresses
+### No-one-Can-Spend Scripts
 
 At the other end of the spectrum are ErgoScript programs that always evaluate to `false`, such as 
 
