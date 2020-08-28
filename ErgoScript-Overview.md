@@ -1,4 +1,4 @@
-# A Quick Primer of ErgoScript
+# A Quick Primer on ErgoScript
 
 Ergo platform is getting a lot of attention these days. Several queries relate to ErgoScript, the underlying smart contract language of Ergo.
 This article gives a short introduction to ErgoScript.
@@ -19,12 +19,12 @@ The equivalent of the above program in ErgoScript will be `(condition_1 || condi
 
 ## Key Concepts
 
-1. Since, Ergo is UTXO based, therefore ErgoScript has many UTXO-specific constructs such as `Box`, `INPUTS`, `OUTPUTS`, etc. 
-A complete list is available [here](https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md).
+1. Since Ergo is UTXO based, therefore ErgoScript has many UTXO-specific constructs such as `Box`, `INPUTS`, `OUTPUTS`, etc. 
+A complete list is available [here](https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md). A `Box` is essentially a UTXO. 
 
 2. ErgoScript's syntax is a subset of Scala's. However, knowledge of Scala is not necessary to learn ErgoScript because 
 the amount of Scala needed to write ErgoScript is tiny. That being said, some prior experience in Scala will definitely 
-be useful in picking up ErgoScript and Scala is a [good language to have on your resume anyway](https://insights.dice.com/2020/06/04/24-programming-languages-pay-top-salaries-scala/).  
+be useful in picking up ErgoScript and Scala is a [good language to have on your resume](https://insights.dice.com/2020/06/04/24-programming-languages-pay-top-salaries-scala/) anyway.  
 
 3. Like Scala, ErgoScript supports functional programming, which makes it easier
 to deal with collections using metaphors such as `foreach`, `exists`, `fold`, etc.  
@@ -49,7 +49,7 @@ This corresponds to the [address](https://wallet.plutomonkey.com/p2s/?source=dHJ
 1. Any funds sent to this address can be spent by anyone because the script always evaluates to `true`.
 2. Scripts that always evaluate to `true` (and the corresponding boxes) are called **anyone-can-spend**. 
 
-A slightly more complex "anyone-can-spend" scripts is: 
+A slightly more complex "anyone-can-spend" script is: 
 
     true && (false || true)     // address NwAyzZpF2KcXAGBJvPrAH 
 
@@ -76,13 +76,6 @@ There are other context variables such as `OUTPUTS, INPUTS, minerPubKey`. See th
 
 ### Code-blocks
 
-We can also define intermediate variables using the keyword `val`, which defines an immutable object:  
-    
-    val out = OUTPUTS(0)        // define an immutable value and set it to the first output.  
-    out = OUTPUTS(1)            // cannot reassign a val (will give error)
-
-Unlike Scala, ErgoScript does not support `var` keyword, and thus everything is immutable. See below how to use lambda syntax to emulate mutable variables.
-
 Multiple lines must be put inside a code-block enclosed in braces as in:
 
     {
@@ -90,42 +83,60 @@ Multiple lines must be put inside a code-block enclosed in braces as in:
        val in = INPUTS(0)
        in.value == out.value
     }  
-    
-As in Scala, the last line of a block is the returned value of that block. In the above example, the value returned is the boolean predicate
+
+Note that arrays in Scala are accessed using round parentheses, not square brackets like in Java or Python. 
+Thus, `OUTPUTS(0)` refers to the first element of the `OUTPUTS` array. As in Scala, the last line of a block is the returned value of that block. In the above example, the value returned is the boolean predicate
 `in.value == out.value`.  
-    
+
 The above script, [corresponding to the address](https://wallet.plutomonkey.com/p2s/?source=eyAgCiAgdmFsIG91dCA9IE9VVFBVVFMoMCkKICB2YWwgaW4gPSBJTlBVVFMoMCkKICBpbi52YWx1ZSA9PSBvdXQudmFsdWUKfQ==)  `2EUTBShk4TbLWJNwGpkVYh8dAPqbrfvb3p`, 
 allows anyone to spend the corresponding box provided that the first input and first output of the transaction have the same value. 
 
+Observe that we used the `val` keyword to define intermediate variables. As in Scala, a `val` defines an immutable object. Therefore, the following snippet is invalid:
+
+     ...
+     val out = OUTPUTS(0)        // define an immutable value and set it to the first output.  
+     out = OUTPUTS(1)            // cannot reassign a val (will give error)
+     ...
+
+Unlike Scala, ErgoScript does not support the `var` keyword, and thus everything is immutable. 
+See below how to use lambda syntax to emulate mutable variables.
+
+Multiple blocks can be joined as in: 
+
+    {
+      INPUTS(0).id == SELF.id
+    } || {
+      INPUTS(0).value == 100000 
+    }  
+
 ### Public-keys
 
-The above gave examples of ErgoScript programs that are either spendable by everyone or by no one. These are not very useful.
+The above ErgoScript programs are either spendable by everyone or by no one, which is not very useful.
 
-A more useful types of ErgoScript program is one allows someone to spend the box if they know the private key corresponding 
-to some given public key. This is analogous to P2PK addresses in Bitcoin. 
+Useful ErgoScript programs are those that allow one to spend the box if they know the private key corresponding 
+to some public key, similar to Bitcoin's P2PK addresses. 
 
-ErgoScript provides multiple ways to create such "public-key" script, but the most common one is using the predicate `proveDlog(ecPoint)`, 
-which requires the spender to supply a proof of knowledge (somewhat like a "signature") of the discrete logarithm 
-corresponding to `ecPoint`, a point on an elliptic curve over a finite field. 
-Ergo uses the same Secp256k1 curve of Bitcoin, so the representation of `ecPoint` is exactly the same, a 33 byte array with the first byte representing the sign (Ergo does not support uncompressed points). 
+ErgoScript provides multiple ways to create such "public-key" scripts, but the most common one uses the predicate `proveDlog(ecPoint)`, 
+which evaluates to true if the spender supplies a valid proof of knowledge of the discrete logarithm corresponding to `ecPoint`, a point on an elliptic curve over a finite field. This is equivalent to a "signature" in Bitcoin. 
+Ergo uses the same [Secp256k1 curve of Bitcoin](https://en.bitcoin.it/wiki/Secp256k1), so the representation of `ecPoint` is exactly the same, a 33 byte array with the first byte representing the sign (Ergo does not support uncompressed points). 
 However, unlike Bitcoin (which uses ECDSA), Ergo uses Schnorr signatures to construct the proofs. 
 
 The following steps illustrate how to create an address encoding the `proveDlog` script. 
 
 1. First obtain the EC point corresponding to the public key. Let us use [the same example of Bitcoin](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
-    1. The hex-encoded secret is `18e14a7b6a307f426a94f8114701e7c8e774e7f9a47e2c2035db29a206321725`.
-    2. The corresponding EC point is `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.
-    3. Convert the hex encoded EC point to `Base64`, which turns out to be `AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS`.
+    1. The hex-encoded BigInteger secret is `18e14a7b6a307f426a94f8114701e7c8e774e7f9a47e2c2035db29a206321725`.
+    2. The corresponding hex-encoded EC point is `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.
+    3. Convert the EC point hex to Base64, which turns out to be `AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS`.
 
-2. Create the corresponding script `proveDlog(decodePoint(fromBase64("AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS")))`
+2. Create the corresponding script `proveDlog(decodePoint(fromBase64("AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS")))`.
 
 3. Compile the script [to get the address](https://wallet.plutomonkey.com/p2s/?source=cHJvdmVEbG9nKGRlY29kZVBvaW50KGZyb21CYXNlNjQoIkFsQ0dPdFpLaDY2S0wrZzhHdkdvUUR5MVAxUGtodGhSSGEyS0JJaCtXeU5TIikpKQ==) `LQ7iQ4egnCPsZZy5QKsXmaypCRuMxPNtdyGE95fYWCLze8C2hMMwDcAgPNeV8s`
 
 Funds sent to the above address can be spent using the secret above, as can be seen in the transaction with id [dfca9eaa745c79dafbed43b73379fb0008608119080954c337a4022a2a5070a3](https://explorer.ergoplatform.com/en/transactions/dfca9eaa745c79dafbed43b73379fb0008608119080954c337a4022a2a5070a3). 
 
-### Functional Programs
+### Functional Programming
 
-Our next examples demonstrates the functional features of ErgoScript. Suppose we want to allow a box to be spent if all the following 
+Our next examples demonstrate the functional features of ErgoScript. Suppose we want to allow a box to be spent if all the following 
 conditions hold:
 
 1. Spender knows the discrete log of the above EC point `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.
@@ -160,5 +171,20 @@ is that the box can only be spent if the sum of all inputs is greater than 1 Erg
 
 This [corresponds to the address](https://wallet.plutomonkey.com/p2s/?source=ICAgIHsKICAgICAgIHZhbCB6ID0gZGVjb2RlUG9pbnQoZnJvbUJhc2U2NCgiQWxDR090WktoNjZLTCtnOEd2R29RRHkxUDFQa2h0aFJIYTJLQkloK1d5TlMiKSkKICAgICAgIGRlZiBzYW1lQXNNZShib3g6Qm94KSA9IGJveC5wcm9wb3NpdGlvbkJ5dGVzID09IFNFTEYucHJvcG9zaXRpb25CeXRlcwogICAgICAgdmFsIHN1bSA9IElOUFVUUy5mb2xkKDBMLCB7IChhY2N1bTpMb25nLCBib3g6IEJveCkgPT4gYWNjdW0gKyBib3gudmFsdWUgfSkgCiAgICAgICAKICAgICAgIHByb3ZlRGxvZyh6KSAmJiBJTlBVVFMuZm9yYWxsKHNhbWVBc01lKSAmJiBzdW0gPiAxMDAwMDAwMDAwICAgICAgIAogICAgfQo=)
 `49AkSSPuVSQHk17C4JLxhqxH7yL5NMWxdEsELp6MNzYeJZvF7iKk3Jgi4fh96o7RJeaU8JSVPvZ5EhCgboQy9d68QreWaYcVxSUcsd8UCamHPsv9kHzqhe4tAM5D7ZmF` 
-  
+
+### Storing data in UTXOs (boxeS)_
+
+ErgoScript
+
+## Next Steps / FAQ
+
+This is a very short introduction to ErgoScript. The following is a list of resources for learning more. This is given in FAQ format for easy
+readability. 
+
+1. Where to find more examples of ErgoScript?
+2. What is the relationship to SigmaState?
+3. Where can I ask more questions?
+4. What is an `Option` type? (and where is it used?)
+5. Is ErgoScript the only way to write Ergo smart contracts?
+
 
