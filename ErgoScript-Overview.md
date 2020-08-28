@@ -174,8 +174,6 @@ This [corresponds to the address](https://wallet.plutomonkey.com/p2s/?source=ICA
 
 ### Storing data in UTXOs
 
-ErgoScript
-
 ## Next Steps / FAQ
 
 This is a very short introduction to ErgoScript. The following is a list of resources for learning more. This is given in FAQ format for easy
