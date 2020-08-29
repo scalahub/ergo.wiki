@@ -196,13 +196,14 @@ The following snippet shows how to use registers in your code:
        } 
     }
      
-The line `SELF.R4[GroupElement]` returns an [`Option`](https://alvinalexander.com/scala/using-scala-option-some-none-idiom-function-java-null/)`[GroupElement]` type. If the `Option` is define, i.e., `SELF.R4` indeed contains a `GroupElement` type, then the first branch 
+The line `SELF.R4[GroupElement]` returns an `Option[GroupElement]` type. The behaviour of the `Option` type is exactly
+the [same as in Scala](https://alvinalexander.com/scala/using-scala-option-some-none-idiom-function-java-null/). If the `Option` is defined, i.e., `SELF.R4` indeed contains a `GroupElement` type, then the first branch 
 is executed, otherwise the second branch is executed. 
+
 
 ## Next Steps / FAQ
 
-This is a very short introduction to ErgoScript. The following is a list of resources for learning more. This is given in FAQ format for easy
-readability. 
+This was a very short introduction to ErgoScript. The following is a list of resources for learning more. This is given in FAQ format for easy readability. 
 
 1. Where to find more examples of ErgoScript?
 2. What is the relationship to SigmaState?
