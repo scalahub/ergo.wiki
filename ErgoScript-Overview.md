@@ -175,13 +175,29 @@ is that the box can only be spent if the sum of all inputs is greater than 1 Erg
 This [corresponds to the address](https://wallet.plutomonkey.com/p2s/?source=ICAgIHsKICAgICAgIHZhbCB6ID0gZGVjb2RlUG9pbnQoZnJvbUJhc2U2NCgiQWxDR090WktoNjZLTCtnOEd2R29RRHkxUDFQa2h0aFJIYTJLQkloK1d5TlMiKSkKICAgICAgIGRlZiBzYW1lQXNNZShib3g6Qm94KSA9IGJveC5wcm9wb3NpdGlvbkJ5dGVzID09IFNFTEYucHJvcG9zaXRpb25CeXRlcwogICAgICAgdmFsIHN1bSA9IElOUFVUUy5mb2xkKDBMLCB7IChhY2N1bTpMb25nLCBib3g6IEJveCkgPT4gYWNjdW0gKyBib3gudmFsdWUgfSkgCiAgICAgICAKICAgICAgIHByb3ZlRGxvZyh6KSAmJiBJTlBVVFMuZm9yYWxsKHNhbWVBc01lKSAmJiBzdW0gPiAxMDAwMDAwMDAwICAgICAgIAogICAgfQo=)
 `49AkSSPuVSQHk17C4JLxhqxH7yL5NMWxdEsELp6MNzYeJZvF7iKk3Jgi4fh96o7RJeaU8JSVPvZ5EhCgboQy9d68QreWaYcVxSUcsd8UCamHPsv9kHzqhe4tAM5D7ZmF` 
 
+### Box Structure
+
+Both the `INPUTS` and `OUTPUTS` arrays are a collection of `Box` type, which has the following important fields:
+
+1. The amount (in nanoErgs) contained in the box: `value`
+2. The serialized script as an array of bytes: `propositionBytes`
+3. An array of tokens (optional assets): `tokens`
+4. The registers of a box `R4..R9` used to store arbitrary data
+
+Each element of `tokens` is a pair of type `(tokenId, amount)`, where `tokenId` is an array of 32 bytes and amount is `Long`. 
+An example of using tokens is the script:
+
+    {
+       val out = OUTPUTS(0)
+       val token = out.tokens(0)
+       token._1 == fromBase64("nZdrGUBMAfIO6lmSRJq2zEUKGCOeYOYzAeIqbfYs8sg=")  &&
+       token._2 == 1 
+    }
+
 ### Storing Data 
 
-Ergo provides two ways to store data in UTXOs.
-
-#### Registers
-
-This is the most common use-case and is used when data must be stored at the time of box creation.  
+The most common way to store data on the Ergo blockchain is using *registers* at box creation. The other way to store data is using *context variables* at the time a box is spent. However, we will only discuss the former approach here.
+  
 An Ergo box consists of ten registers (`R0..R9`), out of which the first four (`R0..R3`) are reserved by the protocol. The remaining six registers (`R4..R9`) are free for storing data and are empty by default. An empty register cannot be sandwiched between full registers. 
 
 The following snippet shows how to use registers in your code:
@@ -196,18 +212,7 @@ The following snippet shows how to use registers in your code:
        } 
     }
      
-The line `SELF.R4[GroupElement]` returns an `Option[GroupElement]` type. The behaviour of the `Option` type is exactly
+The line `SELF.R4[GroupElement]` returns an `Option[GroupElement]` type. The semantics of the `Option` type are exactly
 the [same as in Scala](https://alvinalexander.com/scala/using-scala-option-some-none-idiom-function-java-null/). If the `Option` is defined, i.e., `SELF.R4` indeed contains a `GroupElement` type, then the first branch 
 is executed, otherwise the second branch is executed. 
-
-
-## Next Steps / FAQ
-
-This was a very short introduction to ErgoScript. The following is a list of resources for learning more. This is given in FAQ format for easy readability. 
-
-1. Where to find more examples of ErgoScript?
-2. What is the relationship to SigmaState?
-3. Where can I ask more questions?
-4. Is ErgoScript the only way to write Ergo smart contracts?
-
 
