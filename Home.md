@@ -8,8 +8,8 @@ arbitrary data and sophisticated scripts. Due to this, Ergo supports advanced fi
 This document gives a brief overview of Ergo along. For more details, refer to the documents and resources on [Ergo Platform's website](https://ergoplatform.org).
 
 ## Box
-A UTXO is a short for *unspent transaction output*. We can also consider **spent** transaction outputs (UTXOs that have been spent).
-In Ergo, a transaction output (whether spent of unspent) is called a **box**. 
+A UTXO is a short for *unspent transaction output*. We can also consider *spent* transaction outputs (UTXOs that have been spent).
+In Ergo, a transaction output (whether spent or unspent) is called a **box**. 
 
 A box at the minimum has 4 pieces of information. 
 1. The `value` in NanoErgs (1 Erg = 1000000000 NanoErgs).
