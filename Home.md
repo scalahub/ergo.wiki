@@ -1,1 +1,54 @@
-Welcome to the ergo wiki!
+# Ergo Protocol
+
+At the basic level, Ergo is a UTXO based blockchain with Proof-of-Work consensus. In this aspect it is similar to Bitcoin.
+Ergo uses standard Elliptic Curve Cryptography and the exact same curve as Bitcoin (Secp256k1).
+A UTXO in Ergo is called a *box*. Unlike Bitcoin and similar to Cardano, Ergo uses the so called "extended-UTXO model", which implies UTXOs with the ability to contain
+arbitrary data and sophisticated scripts.  
+
+## Box
+
+A box at the minimum must have 4 pieces of information.
+1. The `value` in NanoErgs (1 Erg = 1000000000 NanoErgs).
+2. The guard script (like the `scriptPubKey` of Bitcoin). This is also called the "smart contract".
+3. Additional assets (tokens) stored in this box.
+4. Creation info of the box such (txId, the identifier of the transaction that created the box along with an output index). It also contains a "maxCreation" height parameter defined by the box creator (this is *not* the creation height; its use is to easily create "payment-channels").
+
+These are stored in the first 4 registers (numbered R0-R3) of the box.
+
+In addition, a box can have 6 optional registers (R4-R9) to store custom data for use in smart contracts. Registers must be **densely packed**, that is, we cannot sandwich empty registers between non-empty ones.
+The optional registers can contain data of any of the following types:
+1. `Int`, `Long` with the usual semantics of Scala.
+2. `BigInt` which is a 256 bit integer (i.e., all computation is done modulo `2^256`).
+3. `GroupElement`, a point on the Secp256k1 curve represented in compressed format.
+4. `Coll[Byte]`, which is a collection of bytes, semantically similar to `Array[Byte]` in Scala.
+5. Collection of the above, i.e., `Coll[Int]`, `Coll[GroupElement]`, `Coll[Coll[Byte]]`, etc.
+
+A boxId is calculated based on the contents of all the registers. This boxId uniquely defines a box and can be considered equivalent to
+Bitcoin's (txId, vOut) pairs.
+
+Note that Ergo txId depends only on the message and not on signatures (similar to Bitcoin SegWit transactions). Hence, a txId
+is available even before signing. Similar to Bitcoin, Ergo supports chained transactions (i.e., spending of boxes with 0 confirmation). 
+
+## Anatomy of an Ergo transaction
+
+An Ergo transaction consists of:
+1. One or more **Input** boxes (source of funds). These boxes must already exist and will be destroyed. The guard script in each of these boxes will be evaluated and must return `true` for the transaction to be considered valid,
+2. One or more **Output** (destination of funds). These boxes will be created.
+3. Zero or more **Data-Inputs**. These are additional boxes whose data can be referenced and used by smart contracts of the inputs.
+
+Data-inputs are unique to Ergo and not yet present in other "extended-UTXO" systems. A data-input box can be shared by multiple 
+transactions and only a single reference to the box will be stored in the block. A data-input box also be spent in the same block/transaction
+as long as it existed **before** the transactions were applied. 
+As an example, the box with id `d2b9b6536287b242f436436ce5a1e4a117d7b4843a13ce3abe3168bff99924a1` was used as both an input and a data-input in [this transaction](https://api.ergoplatform.com/api/v0/transactions/daec90ca59267eb25fc6cd4d898e457960bc1627e2e7453b7697defc816d6039).
+While the use of data-inputs may not be immediately apparent, they play a huge role in making Ergo more friendly to DeFi where we want to refer to a box without needing (or having the ability) to spend it, such as in decentralized order-books (DEX).
+For instance, the above transaction used a "timestamping service" to [timestamp a box](https://www.ergoforum.org/t/a-trustless-timestamping-service-for-boxes/432/9?u=scalahub) that was provided as data-input.
+
+A script in Ergo can refer to other boxes in the transaction. For instance, the code snippet `INPUTS(0).value > 10000 && OUTPUTS(1).value > 20000` in any of the 
+inputs boxes would enforce that the first input and the second output boxes must have value greater than 10000 and 20000 respectively.
+  
+## Ergo Proof-of-Work (PoW)
+
+Ergo uses **Autolykos** as the underlying PoW algorithm. Autolykis is the first (and currently the only) implementation of a non-outsourceable
+puzzle. In other words, Ergo's PoW is designed to be "pool-resistant".
+For more details, refer to the documents on [Ergo Platform's website](https://ergoplatform.org).  
+ 
