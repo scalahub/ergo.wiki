@@ -1,13 +1,17 @@
-# Ergo Protocol
+# The Ergo Protocol
 
-At the basic level, Ergo is a UTXO based blockchain with Proof-of-Work consensus. In this aspect it is similar to Bitcoin.
+Ergo is a UTXO based blockchain with Proof-of-Work consensus. In this aspect it is similar to Bitcoin.
 Ergo uses standard Elliptic Curve Cryptography and the exact same curve as Bitcoin (Secp256k1).
-A UTXO in Ergo is called a *box*. Unlike Bitcoin and similar to Cardano, Ergo uses the so called "extended-UTXO model", which implies UTXOs with the ability to contain
-arbitrary data and sophisticated scripts.  
+Unlike Bitcoin and similar to Cardano, Ergo uses the so called "extended-UTXO model", which implies UTXOs with the ability to contain
+arbitrary data and sophisticated scripts. Due to this, Ergo supports advanced financial contracts similar to those in Ethereum's account-based model. 
+
+This document gives a brief overview of Ergo along. For more details, refer to the documents and resources on [Ergo Platform's website](https://ergoplatform.org).
 
 ## Box
+A UTXO is a short for *unspent transaction output*. We can also consider **spent** transaction outputs (UTXOs that have been spent).
+In Ergo, a transaction output (whether spent of unspent) is called a **box**. 
 
-A box at the minimum must have 4 pieces of information.
+A box at the minimum has 4 pieces of information. 
 1. The `value` in NanoErgs (1 Erg = 1000000000 NanoErgs).
 2. The guard script (like the `scriptPubKey` of Bitcoin). This is also called the "smart contract".
 3. Additional assets (tokens) stored in this box.
@@ -33,8 +37,8 @@ is available even before signing. Similar to Bitcoin, Ergo supports chained tran
 
 An Ergo transaction consists of:
 1. One or more **Input** boxes (source of funds). These boxes must already exist and will be destroyed. The guard script in each of these boxes will be evaluated and must return `true` for the transaction to be considered valid,
-2. One or more **Output** (destination of funds). These boxes will be created.
-3. Zero or more **Data-Inputs**. These are additional boxes whose data can be referenced and used by smart contracts of the inputs.
+2. One or more **Output** boxes (destination of funds). These boxes will be created.
+3. Zero or more **Data-Inputs** boxes. These are additional boxes whose data can be referenced and used by smart contracts of the inputs.
 
 Data-inputs are unique to Ergo and not yet present in other "extended-UTXO" systems. A data-input box can be shared by multiple 
 transactions and only a single reference to the box will be stored in the block. A data-input box also be spent in the same block/transaction
@@ -49,6 +53,26 @@ inputs boxes would enforce that the first input and the second output boxes must
 ## Ergo Proof-of-Work (PoW)
 
 Ergo uses **Autolykos** as the underlying PoW algorithm. Autolykis is the first (and currently the only) implementation of a non-outsourceable
-puzzle. In other words, Ergo's PoW is designed to be "pool-resistant".
-For more details, refer to the documents on [Ergo Platform's website](https://ergoplatform.org).  
+puzzle. In other words, Ergo's PoW is designed to be "pool-resistant". 
+
+While Ergo's PoW by design is non-outsourceable, the advanced scripting abilities offered by the Ergo scripting language (ErgoScript) allow us to
+bypass this by having miners keep collateral equivalent to block rewards. 
+ErgoPool, the first pool with this feature is currently under development. Additionally, there is discussion to remove non-outsourceability 
+if and when a hard-fork happens (see [this forum post](https://www.ergoforum.org/t/voting-proposal-remove-or-improve-pool-resistance/192)).
+
+## Storage Rent
+
+Another unique feature of Ergo is the concept of *storage-rent*, which is the ability of miners to take out a small amount of Ergs from boxes that 
+have remained unspent for four or more years (i.e., the box is spent and a new box is created with the lower value).
+This allows Ergo to avoid long-term bloat of the UTXO set.
+
+## ErgoScript
+
+Ergo provides advanced programming abilities for financial contracts using a high-level language called ErgoScript.
+As a simple example, the below script allows only Alice to spend a box before a certain height and only Bob to spend the box after that.
+
+    if (HEIGHT < 100000) alicePubKey else bobPubKey 
+
+We refer the reader to the various resources on the [main website](https://ergoplatform.org).
+ 
  
